@@ -1,0 +1,28 @@
+{
+  "name": "eco-plus-discord-bot",
+  "version": "1.0.0",
+  "description": "Just another Discord bot",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "node dist/index.js",
+    "dev": "NODE_ENV=development node dist/index.js",
+    "lint": "tslint -p . -c tslint.json",
+    "build": "tsc",
+    "build-watch": "tsc -w"
+  },
+  "author": "Genesis",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@types/cheerio": "^0.22.11",
+    "@types/he": "^1.1.0",
+    "@types/js-levenshtein": "^1.1.0",
+    "@types/node": "^11.10.5",
+    "axios": "^0.18.0",
+    "cheerio": "^1.0.0-rc.2",
+    "discord.js": "^11.4.2",
+    "he": "^1.2.0",
+    "js-levenshtein": "^1.1.6",
+    "log4js": "^4.0.2"
+  }
+}

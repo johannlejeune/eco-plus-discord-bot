@@ -1,0 +1,54 @@
+import { Bot } from "./Bot";
+import { Configuration } from "./Configuration/Configuration";
+import { Logger } from "./Utils/Logger";
+
+let bot: Bot | undefined;
+
+// Catch exit to provide clean shutdown.
+process.once("exit", () => {
+  Logger.getLogger().info("Shutting down...");
+  Logger.shutdown().catch((error) => {
+    /* tslint:disable no-console */
+    console.error("Error while shutting down logger.", error);
+    /* tslint:enable no-console */
+  });
+  if (bot) {
+    bot.stop().catch((error) => {
+      /* tslint:disable no-console */
+      console.error("Error while shutting down bot.", error);
+      /* tslint:enable no-console */
+    });
+  }
+});
+
+// Catch uncaught exceptions.
+process.on("uncaughtException", (error) => {
+  /* tslint:disable no-console */
+  console.error("Uncaught exception.", error);
+  /* tslint:enable no-console */
+  process.exit(1);
+});
+
+process.on("SIGINT", () => {
+    // Emit the event so that it gets caught once.
+    process.emit("exit", 2);
+});
+
+async function main() {
+  await Logger.setupLogger();
+  const logger = Logger.getLogger();
+
+  // Load configuration.
+  await Configuration.loadConfiguration();
+  logger.info("Configuration loaded !");
+
+  // Create bot and start it.
+  bot = new Bot();
+  await bot.run();
+}
+
+main().catch((error) => {
+  /* tslint:disable no-console */
+  console.error("Uncaught exception.", error);
+  /* tslint:enable no-console */
+});
