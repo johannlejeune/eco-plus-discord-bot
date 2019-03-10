@@ -18,11 +18,13 @@
     "@types/he": "^1.1.0",
     "@types/js-levenshtein": "^1.1.0",
     "@types/node": "^11.10.5",
+    "@types/yargs": "^12.0.9",
     "axios": "^0.18.0",
     "cheerio": "^1.0.0-rc.2",
     "discord.js": "^11.4.2",
     "he": "^1.2.0",
     "js-levenshtein": "^1.1.6",
-    "log4js": "^4.0.2"
+    "log4js": "^4.0.2",
+    "yargs": "^13.2.2"
   }
 }

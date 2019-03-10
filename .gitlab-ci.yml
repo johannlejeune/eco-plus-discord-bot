@@ -42,5 +42,12 @@ deploy_tool:
     - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -T "$TARGET_SERVER_USER_HOST"
     - echo "====== Sync local and remote directory ======"
     - rsync -azPq -e "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" --exclude=.git --delete ./ "$TARGET_SERVER_USER_HOST:$TARGET_SERVER_PATH"
+    - echo "====== Restarting ======"
+    - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -T "$TARGET_SERVER_USER_HOST" "
+        npm install -g pm2 &&
+        cd $TARGET_SERVER_PATH &&
+        pm2 stop $CI_PROJECT_NAME &&
+        pm2 start npm --name "$CI_PROJECT_NAME" -- start --config "$TARGET_SERVER_CONFIGURATION_PATH"
+    "
   only:
   - master

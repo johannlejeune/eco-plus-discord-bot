@@ -1,5 +1,6 @@
 import { Bot } from "./Bot";
 import { Configuration } from "./Configuration/Configuration";
+import { ArgvHelper } from "./Utils/ArgvHelper";
 import { Logger } from "./Utils/Logger";
 
 let bot: Bot | undefined;
@@ -35,12 +36,17 @@ process.on("SIGINT", () => {
 });
 
 async function main() {
-  await Logger.setupLogger();
-  const logger = Logger.getLogger();
+  // Parse arguments.
+  const argv = ArgvHelper.argv;
 
   // Load configuration.
-  await Configuration.loadConfiguration();
-  logger.info("Configuration loaded !");
+  const configuration = await Configuration.loadConfiguration(argv.config);
+
+  // Setup logger.
+  await Logger.setupLogger(configuration.logsDirectory ? configuration.logsDirectory : undefined);
+  const logger = Logger.getLogger();
+
+  logger.info("All good, starting bot...");
 
   // Create bot and start it.
   bot = new Bot();
