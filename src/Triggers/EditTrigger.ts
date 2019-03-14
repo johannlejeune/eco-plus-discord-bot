@@ -14,6 +14,10 @@ export class EditTrigger extends Trigger {
     if (!oldMessage) {
       return false;
     }
+    // If the previous message was empty (eg. only a photo uploaded), skip the trigger.
+    if (!oldMessage.content.trim()) {
+      return false;
+    }
     const distance = levenshtein(oldMessage.content, message.content);
     const longestMessageLength = Math.max(oldMessage.content.length, message.content.length);
     const modifyPercentage = 100 - Math.round(((longestMessageLength - distance) / longestMessageLength) * 100);
