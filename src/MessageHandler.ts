@@ -11,6 +11,7 @@ import { DMTrigger } from "./Triggers/DMTrigger";
 import { EditTrigger } from "./Triggers/EditTrigger";
 import { GoodBotTrigger } from "./Triggers/GoodBotTrigger";
 import { MentionTrigger } from "./Triggers/MentionTrigger";
+import { RipTrigger } from "./Triggers/RipTrigger";
 import { RisitasTrigger } from "./Triggers/RisitasTrigger";
 import { Trigger } from "./Triggers/Trigger";
 import { YourMomTrigger } from "./Triggers/YourMomTrigger";
@@ -63,6 +64,7 @@ export class MessageHandler {
     this.triggers.push(new YourMomTrigger(this.bot));
     this.triggers.push(new CoinFlipTrigger(this.bot));
     this.triggers.push(new GoodBotTrigger(this.bot));
+    this.triggers.push(new RipTrigger(this.bot));
 
     // These should be the last triggers registered, and their order should not be changed.
     this.triggers.push(new EditTrigger(this.bot));
