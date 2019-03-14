@@ -3,7 +3,7 @@ import { ChannelType } from "../Discord/ChannelType";
 import { Trigger } from "./Trigger";
 
 export class RipTrigger extends Trigger {
-  protected trigger: string | RegExp = "rip|dead|mort";
+  protected trigger: string | RegExp = "rip|dead|morte?s?";
   protected channelTypes: ChannelType[] = [ChannelType.TEXT, ChannelType.DM, ChannelType.GROUP_DM];
 
   public async process(message: Discord.Message, oldMessage?: Discord.Message | undefined): Promise<boolean> {
