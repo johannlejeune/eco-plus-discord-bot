@@ -11,7 +11,7 @@ import { Trigger } from "./Trigger";
 const logger = Logger.getLogger("YourMomTrigger");
 
 export class YourMomTrigger extends Trigger {
-  protected trigger: string | RegExp = "ta mère|ta mere|sa mère|sa mere|vos mères|vos mères|ma mère|ma mere";
+  protected trigger: string | RegExp = "ta mère|ta mere|vos mères|vos mères";
   protected channelTypes: ChannelType[] = [ChannelType.TEXT, ChannelType.DM, ChannelType.GROUP_DM];
 
   public async process(message: Discord.Message): Promise<boolean> {
