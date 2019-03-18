@@ -6,7 +6,7 @@ import { Logger } from "./Utils/Logger";
 let bot: Bot | undefined;
 
 // Catch exit to provide clean shutdown.
-process.once("exit", () => {
+process.once("exit", (code: number) => {
   Logger.getLogger().info("Shutting down...");
   Logger.shutdown().catch((error) => {
     /* tslint:disable no-console */
@@ -20,6 +20,7 @@ process.once("exit", () => {
       /* tslint:enable no-console */
     });
   }
+  process.exit(code);
 });
 
 // Catch uncaught exceptions.
@@ -32,7 +33,7 @@ process.on("uncaughtException", (error) => {
 
 process.on("SIGINT", () => {
     // Emit the event so that it gets caught once.
-    process.emit("exit", 2);
+    process.emit("exit", 0);
 });
 
 async function main() {
