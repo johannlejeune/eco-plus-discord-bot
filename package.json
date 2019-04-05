@@ -18,7 +18,7 @@
     "@types/he": "^1.1.0",
     "@types/js-levenshtein": "^1.1.0",
     "@types/node": "^11.10.5",
-    "@types/yargs": "^12.0.9",
+    "@types/yargs": "^12.0.10",
     "axios": "^0.18.0",
     "cheerio": "^1.0.0-rc.2",
     "discord.js": "^11.4.2",

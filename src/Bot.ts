@@ -15,6 +15,7 @@ export class Bot {
     this.client.on("ready", this.onReady.bind(this));
     this.client.on("message", this.onMessage.bind(this));
     this.client.on("messageUpdate", this.onMessageUpdate.bind(this));
+    this.client.on("messageDelete", this.onMessageDelete.bind(this));
     this.client.on("debug", this.onDebug.bind(this));
     this.client.on("warn", this.onWarn.bind(this));
     this.client.on("disconnect", this.onClientDisconnect.bind(this));
@@ -101,6 +102,19 @@ export class Bot {
     this.messageHandler.handleMessage(newMessage, oldMessage).catch((error) => {
       logger.error("Error while handling edited message.", error);
     });
+  }
+
+  private onMessageDelete(message: Discord.Message) {
+    // Always skip messages from bots and system.
+    if (message.author.bot || message.system) {
+      return;
+    }
+    // Only let messages from text, DM and group DM channels go through.
+    if (message.channel.type !== ChannelType.TEXT && message.channel.type !== ChannelType.DM
+        && message.channel.type !== ChannelType.GROUP_DM) {
+      return;
+    }
+    logger.trace(`Message deleted. ${message.author.username} : ${message.content}`);
   }
 
   private onDebug(info: string) {
